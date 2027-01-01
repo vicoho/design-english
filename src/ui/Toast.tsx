@@ -21,11 +21,17 @@ function dismiss(id: number) {
   emit();
 }
 
-export function toast(text: string, tone: T["tone"] = "info", action?: ToastAction) {
+export function toast(
+  text: string,
+  tone: T["tone"] = "info",
+  action?: ToastAction,
+  durationMs?: number,
+) {
   const id = Date.now() + Math.random();
   items = [...items.slice(-2), { id, text, tone, action }];
   emit();
-  window.setTimeout(() => dismiss(id), action ? 4500 : 3200);
+  const ms = durationMs ?? (action ? 4500 : 3200);
+  window.setTimeout(() => dismiss(id), ms);
 }
 
 export function Toasts() {

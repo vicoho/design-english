@@ -10,6 +10,7 @@ import { store, useStore } from "./store/store";
 import { EntryView } from "./ui/EntryView";
 import { Logo } from "./ui/Logo";
 import { Palette } from "./ui/Palette";
+import { PullToRefresh } from "./ui/PullToRefresh";
 import { Sheet } from "./ui/Sheet";
 import { Toasts } from "./ui/Toast";
 
@@ -169,6 +170,7 @@ function Shell() {
         </nav>
       )}
 
+      <PullToRefresh enabled={!focus && !palette} />
       <WordSheet id={word} />
       <Palette open={palette} onClose={() => setPalette(false)} />
       <Toasts />
