@@ -272,7 +272,7 @@ function Quiz({ step, session, onRetry }: { step: Step & { kind: QuizKind }; ses
   }, [atlas, entry, settings.accent]);
 
   const sentence = entry.ex[0] ? gap(entry.ex[0].en, entry.w) : null;
-  const ipaText = settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us;
+  const ipaText = entry.uk || entry.us;
 
   return (
     <div className={`quiz quiz-${step.kind} ${pending ? (pending.correct ? "is-right" : "is-wrong") : ""}`}>
@@ -676,7 +676,7 @@ function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRe
   const accent = useStore((s) => s.settings.accent);
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => btn.current?.focus({ preventScroll: true }), []);
-  const ipaText = accent === "us" ? entry.us || entry.uk : entry.uk || entry.us;
+  const ipaText = entry.uk || entry.us;
   const playWord = () => void play(atlas.audio(entry, accent), entry.w, accent);
   void refw;
   return (

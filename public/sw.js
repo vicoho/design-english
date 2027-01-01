@@ -1,4 +1,4 @@
-const CACHE = "design-english-v5";
+const CACHE = "design-english-v6";
 const PRECACHE = [
   "./",
   "./index.html",

@@ -38,44 +38,31 @@ export function Pronounce({
   refw: WordRef | Entry;
 }) {
   const atlas = useAtlas();
-  const accent = useStore((s) => s.settings.accent);
   const showIpa = useStore((s) => s.settings.showIpa);
-  const both = entry.uk && entry.us && entry.uk !== entry.us;
-  const items: ["uk" | "us", string, string][] = both
-    ? [
-        ["uk", "英", entry.uk],
-        ["us", "美", entry.us],
-      ]
-    : [[accent, accent === "uk" ? "英" : "美", entry.uk || entry.us]];
-  const ordered = accent === "us" ? [...items].reverse() : items;
+  const ipa = entry.uk || entry.us;
+  const audioUrl = atlas.audio(refw, "uk");
 
-  const handlePlay = (url: string | null) => {
-    if (!url && !hasEnglishVoice()) {
+  const handlePlay = () => {
+    if (!audioUrl && !hasEnglishVoice()) {
       toast("当前浏览器暂无离线英文语音，可直接对照释义与例句学习", "info");
     }
   };
 
   return (
     <div className="pron">
-      {ordered.map(([acc, label, ipa]) => {
-        const audioUrl = atlas.audio(refw, acc);
-        return (
-          <Speak
-            key={acc}
-            url={audioUrl}
-            text={entry.w}
-            accent={acc}
-            size="sm"
-            onPlay={() => handlePlay(audioUrl)}
-            label={
-              <>
-                <em>{label}</em>
-                {showIpa && ipa && <span className="ipa">{ipa}</span>}
-              </>
-            }
-          />
-        );
-      })}
+      <Speak
+        url={audioUrl}
+        text={entry.w}
+        accent="uk"
+        size="sm"
+        onPlay={handlePlay}
+        label={
+          <>
+            <em>英</em>
+            {showIpa && ipa && <span className="ipa">{ipa}</span>}
+          </>
+        }
+      />
     </div>
   );
 }
@@ -160,7 +147,7 @@ export function EntryView({
   return (
     <article className={`entry entry-${mode}`}>
       <div className="entry-body">
-        <header className="entry-head">
+        <header className={`entry-head ${mode === "detail" ? "is-detail" : ""}`}>
           <div className="entry-tags">
             {entry.core && <span className="chip chip-level lv-B2">核心词</span>}
             {topic && <span className="chip">{topic[1]}</span>}

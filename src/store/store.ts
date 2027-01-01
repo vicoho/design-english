@@ -182,7 +182,7 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
 export function sanitizeSettings(v: unknown): Settings {
   const s = { ...defaultSettings };
   if (!isObj(v)) return s;
-  if (v.accent === "uk" || v.accent === "us") s.accent = v.accent;
+  s.accent = "uk";
   if (typeof v.autoplay === "boolean") s.autoplay = v.autoplay;
   if (typeof v.showIpa === "boolean") s.showIpa = v.showIpa;
   if (num(v.dailyNew, 0, 100)) s.dailyNew = Math.round(v.dailyNew as number);

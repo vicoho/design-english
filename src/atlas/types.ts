@@ -56,6 +56,7 @@ export interface Atlas {
   name: string;
   count: number;
   examples: number;
+  updatedAt?: string;
   topics: [string, string][];
   words: WordRef[];
   byId: Map<string, WordRef>;

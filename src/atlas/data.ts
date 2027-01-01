@@ -19,6 +19,7 @@ interface IndexFile {
   name: string;
   count: number;
   examples: number;
+  updatedAt?: string;
   chunk: number;
   topics: [string, string][];
   words: IndexRow[];
@@ -67,6 +68,7 @@ export async function loadOpenAtlas(): Promise<Atlas> {
     name: idx.name,
     count: idx.count,
     examples: idx.examples,
+    updatedAt: idx.updatedAt,
     topics: idx.topics,
     words,
     byId,

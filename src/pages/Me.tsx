@@ -164,16 +164,6 @@ export function Me() {
               ))}
             </div>
           </Field>
-          <Field label="默认发音">
-            <div className="segmented">
-              <button className={settings.accent === "us" ? "is-on" : ""} onClick={() => set({ accent: "us" })}>
-                美式
-              </button>
-              <button className={settings.accent === "uk" ? "is-on" : ""} onClick={() => set({ accent: "uk" })}>
-                英式
-              </button>
-            </div>
-          </Field>
           <Field label="外观">
             <div className="segmented">
               {(

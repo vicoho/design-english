@@ -37,12 +37,14 @@ export default defineConfig({
             w.example && w.example.toLowerCase().includes(w.term.toLowerCase()) ? 16 : 0;
           const media =
             (has("audio/uk") ? 2 : 0) |
-            (has("audio/us") ? 4 : 0) |
             (has("audio/ex") ? 8 : 0) |
             cloze;
           return [w.id, w.term, w.meaning, w.phonetic, topic, media, w.core ? 1 : 0] as const;
         });
         const chunk = 100;
+        const updatedAt = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(
+          new Date(),
+        );
         emit(
           "index.json",
           JSON.stringify({
@@ -50,6 +52,7 @@ export default defineConfig({
             name: "设计英语",
             count: sorted.length,
             examples: sorted.length,
+            updatedAt,
             chunk,
             topics,
             words: rows,
