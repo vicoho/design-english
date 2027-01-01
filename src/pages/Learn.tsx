@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Delete, Lightbulb, RotateCcw, Volume2, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { Entry, WordRef } from "../atlas/types";
 import { play, stopAudio } from "../lib/audio";
@@ -266,6 +267,10 @@ function Quiz({ step, session, onRetry }: { step: Step & { kind: QuizKind }; ses
     }
   }, [step.kind, entry, atlas, settings.accent, settings.autoplay, pending]);
 
+  const playWord = useCallback(() => {
+    if (entry) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
+  }, [atlas, entry, settings.accent]);
+
   const keys: Record<string, () => void> = {};
   if (entry) {
     if (pending) {
@@ -279,9 +284,6 @@ function Quiz({ step, session, onRetry }: { step: Step & { kind: QuizKind }; ses
 
   if (error) return <LoadError onRetry={onRetry} />;
   if (!entry) return <span className="spinner" />;
-  const playWord = useCallback(() => {
-    if (entry) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
-  }, [atlas, entry, settings.accent]);
 
   const sentence = entry.ex[0] ? gap(entry.ex[0].en, entry.w) : null;
   const ipaText = entry.uk || entry.us;
@@ -752,7 +754,7 @@ function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRe
   const ipaText = entry.uk || entry.us;
   const playWord = () => void play(atlas.audio(entry, accent), entry.w, accent);
   void refw;
-  return (
+  const panel = (
     <motion.div
       className={`feedback ${correct ? "is-right" : "is-wrong"}`}
       role="status"
@@ -817,6 +819,7 @@ function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRe
       </div>
     </motion.div>
   );
+  return typeof document !== "undefined" ? createPortal(panel, document.body) : null;
 }
 
 function useCountUp(target: number, durationMs = 550) {
