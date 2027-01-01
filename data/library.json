@@ -61,7 +61,8 @@
     "example": "Close the file.",
     "exampleZh": "关闭文件。",
     "core": true,
-    "level": "A1"
+    "level": "A1",
+    "uk": "/kləʊz/"
   },
   {
     "id": "w-file",
@@ -190,7 +191,8 @@
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
     "core": true,
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈdjuːplɪkeɪt/"
   },
   {
     "id": "w-left",
@@ -332,7 +334,8 @@
     "scene": "文字与排版",
     "tip": "Font 泛指具体字体资源或界面中的字体设置。",
     "core": true,
-    "level": "A2"
+    "level": "A2",
+    "uk": "/fɒnt/"
   },
   {
     "id": "w-bold",
@@ -370,7 +373,8 @@
     "scene": "布局与间距",
     "tip": "Padding 指内容与容器边界之间的内部留白，Figma 与 CSS 含义一致。",
     "core": true,
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈpædɪŋ/"
   },
   {
     "id": "w-margin",
@@ -395,7 +399,8 @@
     "scene": "布局与间距",
     "tip": "Align 指让多个对象沿某条基准线对齐。",
     "core": true,
-    "level": "B1"
+    "level": "B1",
+    "uk": "/əˈlaɪn/"
   },
   {
     "id": "w-top",
@@ -507,7 +512,8 @@
     "exampleZh": "常见于Figma的“图层与对象”场景，核心含义是“布尔运算”。",
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˈbuːliən/"
   },
   {
     "id": "w-canvas",
@@ -530,7 +536,8 @@
     "exampleZh": "常见于Figma的“界面与画布”场景，核心含义是“点阵网格”。",
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/dɒt ɡrɪd/"
   },
   {
     "id": "w-group",
@@ -589,7 +596,8 @@
     "exampleZh": "常见于Figma的“界面与画布”场景，核心含义是“页面”。",
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "A1"
+    "level": "A1",
+    "uk": "/peɪdʒ/"
   },
   {
     "id": "w-panel",
@@ -612,7 +620,8 @@
     "exampleZh": "常见于CSS/HTML的“响应式与单位”场景，核心含义是“像素”。",
     "scene": "布局与间距",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈpɪksl/"
   },
   {
     "id": "w-sidebar",
@@ -623,7 +632,8 @@
     "exampleZh": "常见于Figma的“界面与画布”场景，核心含义是“侧边栏”。",
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈsaɪdbɑː/"
   },
   {
     "id": "w-toolbar",
@@ -634,7 +644,8 @@
     "exampleZh": "常见于Figma的“界面与画布”场景，核心含义是“工具栏”。",
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈtuːlbɑː/"
   },
   {
     "id": "w-zoom",
@@ -645,7 +656,8 @@
     "exampleZh": "常见于Figma的“界面与画布”场景，核心含义是“缩放”。",
     "scene": "界面与基础操作",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "A2"
+    "level": "A2",
+    "uk": "/zuːm/"
   },
   {
     "id": "w-absolute",
@@ -692,7 +704,8 @@
     "exampleZh": "常见于CSS/HTML的“盒模型”场景，核心含义是“内容”。",
     "scene": "布局与间距",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈkɒntent/"
   },
   {
     "id": "w-direction",
@@ -739,7 +752,8 @@
     "exampleZh": "让输入框填充父级容器。",
     "scene": "布局与间距",
     "tip": "Fill container 让对象占用父级可分配的剩余空间。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/fɪl kənˈteɪnə/"
   },
   {
     "id": "w-fixed",
@@ -762,7 +776,8 @@
     "exampleZh": "常见于Figma的“布局与间距”场景，核心含义是“固定宽”。",
     "scene": "布局与间距",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/fɪkst wɪdθ/"
   },
   {
     "id": "w-flex",
@@ -773,7 +788,8 @@
     "exampleZh": "常见于CSS/HTML的“布局”场景，核心含义是“弹性布局”。",
     "scene": "布局与间距",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/fleks/"
   },
   {
     "id": "w-float",
@@ -796,7 +812,8 @@
     "exampleZh": "桌面端布局使用 12 列网格。",
     "scene": "布局与间距",
     "tip": "Grid 用于建立稳定的列、行和对齐规则。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ɡrɪd/"
   },
   {
     "id": "w-horizontal",
@@ -879,7 +896,8 @@
     "exampleZh": "保持所有卡片圆角一致。",
     "scene": "颜色与视觉",
     "tip": "Radius 通常指界面元素的圆角半径。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈreɪdiəs/"
   },
   {
     "id": "w-relative",
@@ -902,7 +920,8 @@
     "exampleZh": "常见于Figma的“布局与间距”场景，核心含义是“调整大小”。",
     "scene": "布局与间距",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/riːˈsaɪzɪŋ/"
   },
   {
     "id": "w-space",
@@ -925,7 +944,8 @@
     "exampleZh": "常见于CSS/HTML的“对齐与间距”场景，核心含义是“间隔”。",
     "scene": "布局与间距",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈspeɪsə/"
   },
   {
     "id": "w-spacing",
@@ -936,7 +956,8 @@
     "exampleZh": "常见于Figma的“布局与间距”场景，核心含义是“间距”。",
     "scene": "布局与间距",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈspeɪsɪŋ/"
   },
   {
     "id": "w-stack",
@@ -959,7 +980,8 @@
     "exampleZh": "常见于CSS/HTML的“对齐与间距”场景，核心含义是“拉伸”。",
     "scene": "布局与间距",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/stretʃ/"
   },
   {
     "id": "w-vertical",
@@ -994,7 +1016,8 @@
     "exampleZh": "使用自动布局保持间距一致。",
     "scene": "布局与间距",
     "tip": "Auto layout 根据内容和规则自动排列、拉伸与调整容器。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈɔːtəʊ ˈleɪaʊt/"
   },
   {
     "id": "w-component",
@@ -1065,7 +1088,8 @@
     "exampleZh": "常见于Figma的“团队库”场景，核心含义是“组件集”。",
     "scene": "组件与设计系统",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/kəmˈpəʊnənt set/"
   },
   {
     "id": "w-constrain",
@@ -1076,7 +1100,8 @@
     "exampleZh": "常见于Figma的“组件系统”场景，核心含义是“约束”。",
     "scene": "布局与间距",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/kənˈstreɪn/"
   },
   {
     "id": "w-library",
@@ -1123,7 +1148,8 @@
     "exampleZh": "常见于Figma的“组件系统”场景，核心含义是“覆盖”。",
     "scene": "组件与设计系统",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˌəʊvəˈraɪd/"
   },
   {
     "id": "w-plugin",
@@ -1134,7 +1160,8 @@
     "exampleZh": "常见于Figma的“团队库”场景，核心含义是“插件”。",
     "scene": "组件与设计系统",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈplʌɡɪn/"
   },
   {
     "id": "w-property",
@@ -1193,7 +1220,8 @@
     "exampleZh": "常见于Figma的“团队库”场景，核心含义是“替换”。",
     "scene": "组件与设计系统",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/swɒp/"
   },
   {
     "id": "w-template",
@@ -1204,7 +1232,8 @@
     "exampleZh": "常见于Figma的“团队库”场景，核心含义是“模板”。",
     "scene": "组件与设计系统",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈtempleɪt/"
   },
   {
     "id": "w-widget",
@@ -1215,7 +1244,8 @@
     "exampleZh": "常见于Figma的“团队库”场景，核心含义是“小组件”。",
     "scene": "组件与设计系统",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈwɪdʒɪt/"
   },
   {
     "id": "w-opacity",
@@ -1226,7 +1256,8 @@
     "exampleZh": "降低背景装饰的不透明度。",
     "scene": "颜色与视觉",
     "tip": "Opacity 控制对象从完全透明到完全不透明的程度。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/əʊˈpæsəti/"
   },
   {
     "id": "w-stroke",
@@ -1273,7 +1304,8 @@
     "exampleZh": "提高文字与背景之间的对比度。",
     "scene": "颜色与视觉",
     "tip": "Contrast 影响可读性、层级和无障碍表现。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈkɒntrɑːst/"
   },
   {
     "id": "w-corner",
@@ -1308,7 +1340,8 @@
     "exampleZh": "在头部使用轻微渐变。",
     "scene": "颜色与视觉",
     "tip": "Gradient 是颜色在两个或多个色标之间的连续过渡。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈɡreɪdiənt/"
   },
   {
     "id": "w-hex",
@@ -1319,7 +1352,8 @@
     "exampleZh": "常见于CSS/HTML的“颜色”场景，核心含义是“十六进制”。",
     "scene": "颜色与视觉",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/heks/"
   },
   {
     "id": "w-hue",
@@ -1330,7 +1364,8 @@
     "exampleZh": "常见于CSS/HTML的“颜色”场景，核心含义是“色相”。",
     "scene": "颜色与视觉",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/hjuː/"
   },
   {
     "id": "w-rgb",
@@ -1341,7 +1376,8 @@
     "exampleZh": "常见于CSS/HTML的“颜色”场景，核心含义是“红绿蓝”。",
     "scene": "颜色与视觉",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˌɑː dʒiː ˈbiː/"
   },
   {
     "id": "w-saturation",
@@ -1352,7 +1388,8 @@
     "exampleZh": "常见于CSS/HTML的“颜色”场景，核心含义是“饱和度”。",
     "scene": "颜色与视觉",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˌsætʃəˈreɪʃn/"
   },
   {
     "id": "w-shade",
@@ -1399,7 +1436,8 @@
     "exampleZh": "常见于Figma的“样式与效果”场景，核心含义是“矢量”。",
     "scene": "颜色与视觉",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈvektə/"
   },
   {
     "id": "w-weight",
@@ -1446,7 +1484,8 @@
     "exampleZh": "常见于Figma的“文字与排版”场景，核心含义是“字距”。",
     "scene": "文字与排版",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˈkɜːnɪŋ/"
   },
   {
     "id": "w-leading",
@@ -1457,7 +1496,8 @@
     "exampleZh": "常见于Figma的“文字与排版”场景，核心含义是“行距”。",
     "scene": "文字与排版",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈledɪŋ/"
   },
   {
     "id": "w-letter-spacing",
@@ -1468,7 +1508,8 @@
     "exampleZh": "减小标题的字间距。",
     "scene": "文字与排版",
     "tip": "Letter spacing 控制字符之间的水平距离。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈletə ˈspeɪsɪŋ/"
   },
   {
     "id": "w-line-height",
@@ -1479,7 +1520,8 @@
     "exampleZh": "长段落需要增加行高。",
     "scene": "文字与排版",
     "tip": "Line height 决定相邻文本基线之间的垂直距离。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/laɪn haɪt/"
   },
   {
     "id": "w-list-style",
@@ -1490,7 +1532,8 @@
     "exampleZh": "常见于Figma的“文字与排版”场景，核心含义是“列表样式”。",
     "scene": "文字与排版",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/lɪst staɪl/"
   },
   {
     "id": "w-paragraph",
@@ -1513,7 +1556,8 @@
     "exampleZh": "过长名称使用省略号截断。",
     "scene": "文字与排版",
     "tip": "Truncate 指限制内容长度并隐藏超出的部分。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/trʌŋˈkeɪt/"
   },
   {
     "id": "w-typeface",
@@ -1524,7 +1568,8 @@
     "exampleZh": "常见于Figma的“文字与排版”场景，核心含义是“字样”。",
     "scene": "文字与排版",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˈtaɪpfeɪs/"
   },
   {
     "id": "w-underline",
@@ -1547,7 +1592,8 @@
     "exampleZh": "常见于CSS/HTML的“字体与排版”场景，核心含义是“大写”。",
     "scene": "文字与排版",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˌʌpəˈkeɪs/"
   },
   {
     "id": "w-wrapping",
@@ -1558,7 +1604,8 @@
     "exampleZh": "常见于Figma的“文字与排版”场景，核心含义是“换行”。",
     "scene": "文字与排版",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈræpɪŋ/"
   },
   {
     "id": "w-interaction",
@@ -1569,7 +1616,8 @@
     "exampleZh": "为提交按钮增加交互。",
     "scene": "原型与交互",
     "tip": "Interaction 描述用户行为、触发条件和系统反馈之间的关系。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˌɪntərˈækʃn/"
   },
   {
     "id": "w-overlay",
@@ -1580,7 +1628,8 @@
     "exampleZh": "以浮层方式打开筛选面板。",
     "scene": "原型与交互",
     "tip": "Overlay 是覆盖在当前页面之上的临时界面层。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˈəʊvəleɪ/"
   },
   {
     "id": "w-trigger",
@@ -1591,7 +1640,8 @@
     "exampleZh": "使用点击作为触发方式。",
     "scene": "原型与交互",
     "tip": "Trigger 是启动交互或动效的条件。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈtrɪɡə/"
   },
   {
     "id": "w-animation",
@@ -1602,7 +1652,8 @@
     "exampleZh": "常见于Figma的“原型交互”场景，核心含义是“动画”。",
     "scene": "动效与状态",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˌænɪˈmeɪʃn/"
   },
   {
     "id": "w-connection",
@@ -1661,7 +1712,8 @@
     "exampleZh": "页面滚动时保持头部固定。",
     "scene": "原型与交互",
     "tip": "Scroll 描述内容超出视口后的滚动行为。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/skrəʊl/"
   },
   {
     "id": "w-transition",
@@ -1696,7 +1748,8 @@
     "exampleZh": "常见于CSS/HTML的“动画”场景，核心含义是“动画”。",
     "scene": "动效与状态",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈænɪmeɪt/"
   },
   {
     "id": "w-duration",
@@ -1707,7 +1760,8 @@
     "exampleZh": "过渡时长控制在 200 毫秒以内。",
     "scene": "动效与状态",
     "tip": "Duration 是动画或过渡从开始到结束所需的时间。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/djʊəˈreɪʃn/"
   },
   {
     "id": "w-ease",
@@ -1730,7 +1784,8 @@
     "exampleZh": "常见于CSS/HTML的“动画”场景，核心含义是“关键帧”。",
     "scene": "动效与状态",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˈkiːfreɪm/"
   },
   {
     "id": "w-rotate",
@@ -1753,7 +1808,8 @@
     "exampleZh": "使用变换轻微移动图标。",
     "scene": "动效与状态",
     "tip": "Transform 可用于平移、缩放、旋转或倾斜元素。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/trænsˈfɔːm/"
   },
   {
     "id": "w-export",
@@ -1764,7 +1820,8 @@
     "exampleZh": "将图标导出为 SVG 文件。",
     "scene": "协作与交付",
     "tip": "Export 是将设计内容输出为开发或交付所需格式。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ɪkˈspɔːt/"
   },
   {
     "id": "w-handoff",
@@ -1775,7 +1832,8 @@
     "exampleZh": "交付前检查间距和状态。",
     "scene": "协作与交付",
     "tip": "Handoff 是设计向开发传递规范、资源和交互说明的过程。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈhændɒf/"
   },
   {
     "id": "w-prototype",
@@ -1810,7 +1868,8 @@
     "exampleZh": "交付前整理并打包资源。",
     "scene": "协作与交付",
     "tip": "Asset 指图标、图片、插画、字体等可复用资源。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈæset/"
   },
   {
     "id": "w-comment",
@@ -1833,7 +1892,8 @@
     "exampleZh": "常见于Figma的“导出与切图”场景，核心含义是“压缩”。",
     "scene": "协作与交付",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/kəmˈpreʃn/"
   },
   {
     "id": "w-cursor",
@@ -1844,7 +1904,8 @@
     "exampleZh": "常见于Figma的“协作与交付”场景，核心含义是“光标”。",
     "scene": "协作与交付",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈkɜːsə/"
   },
   {
     "id": "w-invite",
@@ -1867,7 +1928,8 @@
     "exampleZh": "常见于Figma的“导出与切图”场景，核心含义是“JPG格式”。",
     "scene": "协作与交付",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˌdʒeɪ piː ˈdʒiː/"
   },
   {
     "id": "w-link",
@@ -1890,7 +1952,8 @@
     "exampleZh": "常见于Figma的“导出与切图”场景，核心含义是“PDF格式”。",
     "scene": "协作与交付",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˌpiː diː ˈef/"
   },
   {
     "id": "w-png",
@@ -1901,7 +1964,8 @@
     "exampleZh": "常见于Figma的“导出与切图”场景，核心含义是“PNG格式”。",
     "scene": "协作与交付",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/ˌpiː en ˈdʒiː/"
   },
   {
     "id": "w-resolution",
@@ -1912,7 +1976,8 @@
     "exampleZh": "按两倍分辨率导出图片。",
     "scene": "协作与交付",
     "tip": "Resolution 描述图像包含的像素数量和清晰程度。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˌrezəˈluːʃn/"
   },
   {
     "id": "w-share",
@@ -1947,7 +2012,8 @@
     "exampleZh": "常见于Figma的“导出与切图”场景，核心含义是“SVG格式”。",
     "scene": "协作与交付",
     "tip": "这是设计师在Figma工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˌes viː ˈdʒiː/"
   },
   {
     "id": "w-update",
@@ -1994,7 +2060,8 @@
     "exampleZh": "为平板布局增加一个响应式断点。",
     "scene": "前端与代码",
     "tip": "Breakpoint 是布局规则发生切换的视口临界值。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˈbreɪkpɔɪnt/"
   },
   {
     "id": "w-responsive",
@@ -2005,7 +2072,8 @@
     "exampleZh": "这个布局在小屏幕上也应保持可用。",
     "scene": "前端与代码",
     "tip": "Responsive design 指界面根据视口和设备条件调整布局。",
-    "level": "B1"
+    "level": "B1",
+    "uk": "/rɪˈspɒnsɪv/"
   },
   {
     "id": "w-alt",
@@ -2016,7 +2084,8 @@
     "exampleZh": "常见于CSS/HTML的“媒体与表单”场景，核心含义是“替代文本”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ɔːlt/"
   },
   {
     "id": "w-anchor",
@@ -2051,7 +2120,8 @@
     "exampleZh": "为图片增加 alt 属性。",
     "scene": "前端与代码",
     "tip": "Attribute 为 HTML 元素提供额外信息或配置。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈætrɪbjuːt/"
   },
   {
     "id": "w-audio",
@@ -2062,7 +2132,8 @@
     "exampleZh": "常见于CSS/HTML的“媒体与表单”场景，核心含义是“音频”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "A2"
+    "level": "A2",
+    "uk": "/ˈɔːdiəʊ/"
   },
   {
     "id": "w-break",
@@ -2085,7 +2156,8 @@
     "exampleZh": "使用 div 作为布局容器。",
     "scene": "前端与代码",
     "tip": "div 是没有特定语义的通用块级容器。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/dɪv/"
   },
   {
     "id": "w-element",
@@ -2108,7 +2180,8 @@
     "exampleZh": "常见于CSS/HTML的“文本标签”场景，核心含义是“强调”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈemfəsɪs/"
   },
   {
     "id": "w-footer",
@@ -2119,7 +2192,8 @@
     "exampleZh": "常见于CSS/HTML的“基础标签”场景，核心含义是“页脚”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "A2"
+    "level": "A2",
+    "uk": "/ˈfʊtə/"
   },
   {
     "id": "w-header",
@@ -2130,7 +2204,8 @@
     "exampleZh": "常见于CSS/HTML的“基础标签”场景，核心含义是“页眉”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "A2"
+    "level": "A2",
+    "uk": "/ˈhedə/"
   },
   {
     "id": "w-heading",
@@ -2225,7 +2300,8 @@
     "exampleZh": "常见于CSS/HTML的“基础标签”场景，核心含义是“导航”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/næv/"
   },
   {
     "id": "w-ordered",
@@ -2236,7 +2312,8 @@
     "exampleZh": "常见于CSS/HTML的“文本标签”场景，核心含义是“有序”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈɔːdəd/"
   },
   {
     "id": "w-percent",
@@ -2271,7 +2348,8 @@
     "exampleZh": "常见于CSS/HTML的“响应式与单位”场景，核心含义是“根字号”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/rem/"
   },
   {
     "id": "w-section",
@@ -2354,7 +2432,8 @@
     "exampleZh": "常见于CSS/HTML的“媒体与表单”场景，核心含义是“多行文本”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈteksteəriə/"
   },
   {
     "id": "w-unordered",
@@ -2365,7 +2444,8 @@
     "exampleZh": "常见于CSS/HTML的“文本标签”场景，核心含义是“无序”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ʌnˈɔːdəd/"
   },
   {
     "id": "w-video",
@@ -2388,7 +2468,8 @@
     "exampleZh": "常见于CSS/HTML的“响应式与单位”场景，核心含义是“视口”。",
     "scene": "前端与代码",
     "tip": "这是设计师在CSS/HTML工作中常见的表达。理解它时应同时记住对应的界面或代码场景。",
-    "level": "C2"
+    "level": "C2",
+    "uk": "/ˈvjuːpɔːt/"
   },
   {
     "id": "w-visible",
@@ -2459,7 +2540,8 @@
     "exampleZh": "继续迭代已选中的方向。",
     "scene": "AI与提示词",
     "tip": "Iterate 指经过多轮反馈持续修改和验证方案。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈɪtəreɪt/"
   },
   {
     "id": "w-prompt",
@@ -2470,7 +2552,8 @@
     "exampleZh": "写提示词时要明确目标。",
     "scene": "AI与提示词",
     "tip": "Prompt 是发送给 AI 的任务说明，包含目标、上下文、约束和输出要求。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/prɒmpt/"
   },
   {
     "id": "w-refine",
@@ -2493,7 +2576,8 @@
     "exampleZh": "建立可重复的设计评审工作流。",
     "scene": "AI与提示词",
     "tip": "Workflow 是一项任务从输入到输出的固定步骤和协作方式。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈwɜːkfləʊ/"
   },
   {
     "id": "w-analyze",
@@ -2552,7 +2636,8 @@
     "exampleZh": "图片加载失败时增加备选方案。",
     "scene": "AI与提示词",
     "tip": "Fallback 是主方案不可用时自动采用的替代处理。",
-    "level": "C1"
+    "level": "C1",
+    "uk": "/ˈfɔːlbæk/"
   },
   {
     "id": "w-generate",
@@ -2599,7 +2684,8 @@
     "exampleZh": "明确预期的输出格式。",
     "scene": "AI与提示词",
     "tip": "Output 是 AI 最终需要交付的文本、代码、图片或结构化数据。",
-    "level": "B2"
+    "level": "B2",
+    "uk": "/ˈaʊtpʊt/"
   },
   {
     "id": "w-reference",
