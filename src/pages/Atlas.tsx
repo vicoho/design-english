@@ -211,8 +211,6 @@ export function AtlasPage({
       ) : (
         <VirtualList
           items={list}
-          cards={cards}
-          knownSet={knownSet}
           query={deferredQ}
           showIpa={showIpa}
         />
@@ -261,14 +259,10 @@ function glossFor(w: WordRef, query: string) {
 
 function VirtualList({
   items,
-  cards,
-  knownSet,
   query,
   showIpa,
 }: {
   items: WordRef[];
-  cards: Record<string, { s: number; st: number }>;
-  knownSet: Set<string>;
   query: string;
   showIpa: boolean;
 }) {
@@ -279,16 +273,6 @@ function VirtualList({
   return (
     <div ref={box} className="vlist" style={{ height: items.length * rowH }}>
       {items.slice(a, b).map((w, i) => {
-        const card = cards[w.id];
-        const isKnown = knownSet.has(w.id);
-        const statusLabel = isKnown
-          ? "已标熟"
-          : card
-            ? card.st === 2 && card.s >= 21
-              ? "已掌握"
-              : "学习中"
-            : "";
-        const statusCls = isKnown || (card && card.st === 2 && card.s >= 21) ? "is-mastered" : card ? "is-learning" : "";
         const sceneName = atlas.topics[w.topic]?.[1] ?? "";
         return (
           <div
@@ -304,10 +288,7 @@ function VirtualList({
               {w.word}
             </span>
             <span className="row-ipa ipa">{showIpa ? w.ipa : ""}</span>
-            <span className="row-sub">
-              <span className="row-zh">{glossFor(w, query)}</span>
-              {statusLabel && <span className={`row-status ${statusCls}`}>{statusLabel}</span>}
-            </span>
+            <span className="row-zh">{glossFor(w, query)}</span>
             <span className="row-scene">{sceneName}</span>
             <Speak
               url={atlas.audio(w, "uk")}
