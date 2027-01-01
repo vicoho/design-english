@@ -1,4 +1,5 @@
 import { ArrowRight, Flame, RotateCcw } from "lucide-react";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import { go } from "../lib/router";
@@ -152,17 +153,32 @@ export function Today() {
 
           <div className="journey-actions">
             {active || total > 0 ? (
-              <button className="btn btn-primary btn-xl" onClick={() => start()}>
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                className="btn btn-primary btn-xl"
+                onClick={() => start()}
+              >
                 {active ? "继续学习" : "开始今日学习"} <ArrowRight size={20} />
-              </button>
+              </motion.button>
             ) : remainingUnseen > 0 ? (
-              <button className="btn btn-primary btn-xl" onClick={() => start({ extra: 5 })}>
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                className="btn btn-primary btn-xl"
+                onClick={() => start({ extra: 5 })}
+              >
                 再学 5 个新词 <ArrowRight size={20} />
-              </button>
+              </motion.button>
             ) : (
-              <button className="btn btn-primary btn-xl" onClick={() => go({ page: "atlas" })}>
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                className="btn btn-primary btn-xl"
+                onClick={() => go({ page: "atlas" })}
+              >
                 浏览词库 <ArrowRight size={20} />
-              </button>
+              </motion.button>
             )}
             {!active && plan.due.length > 0 && plan.fresh.length > 0 && (
               <>
@@ -270,10 +286,12 @@ function ScenesPanel({ onStartTopic }: { onStartTopic: (topicIndex: number) => v
           const learning = Math.max(0, s.seen - s.mastered);
           const statusText = learning > 0 ? `学习中 ${learning}` : s.mastered > 0 ? "已巩固" : "未开始";
           return (
-            <button
+            <motion.button
               key={s.key}
               type="button"
               className="scene-card"
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 500, damping: 30 }}
               onClick={() => onStartTopic(s.index)}
               aria-label={`专项学习 ${s.name}`}
             >
@@ -288,7 +306,7 @@ function ScenesPanel({ onStartTopic }: { onStartTopic: (topicIndex: number) => v
                 <span style={{ width: `${Math.round((s.mastered / Math.max(1, s.total)) * 100)}%` }} />
               </div>
               <span className={`scene-status ${learning > 0 ? "is-learning" : ""}`}>{statusText}</span>
-            </button>
+            </motion.button>
           );
         })}
       </div>

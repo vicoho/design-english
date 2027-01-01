@@ -1,4 +1,18 @@
-export function Ring({ value, size = 120, stroke = 9, children, tone = "terra" }: { value: number; size?: number; stroke?: number; children?: React.ReactNode; tone?: string }) {
+import { motion } from "motion/react";
+
+export function Ring({
+  value,
+  size = 120,
+  stroke = 9,
+  children,
+  tone = "terra",
+}: {
+  value: number;
+  size?: number;
+  stroke?: number;
+  children?: React.ReactNode;
+  tone?: string;
+}) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(1, value));
@@ -6,7 +20,7 @@ export function Ring({ value, size = 120, stroke = 9, children, tone = "terra" }
     <div className="ring" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line-strong)" strokeWidth={stroke} />
-        <circle
+        <motion.circle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -15,7 +29,9 @@ export function Ring({ value, size = 120, stroke = 9, children, tone = "terra" }
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
-          strokeDashoffset={c * (1 - v)}
+          initial={{ strokeDashoffset: c }}
+          animate={{ strokeDashoffset: c * (1 - v) }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
           className="ring-arc"
         />

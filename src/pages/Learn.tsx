@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Delete, Lightbulb, RotateCcw, Volume2, X } from "lucide-react";
+import { motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { Entry, WordRef } from "../atlas/types";
@@ -158,13 +159,19 @@ function Runner({ session }: { session: ActiveSession }) {
           <small>/{total}</small>
         </span>
       </header>
-      <main className="learn-stage" key={`${session.id}-${session.index}-${stepRetry}`}>
+      <motion.main
+        className="learn-stage"
+        key={`${session.id}-${session.index}-${stepRetry}`}
+        initial={{ opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+      >
         {step.kind === "intro" ? (
           <Intro step={step} onRetry={retryStep} />
         ) : (
           <Quiz step={step as Step & { kind: QuizKind }} session={session} onRetry={retryStep} />
         )}
-      </main>
+      </motion.main>
     </div>
   );
 }
@@ -201,9 +208,14 @@ function Intro({ step, onRetry }: { step: Step; onRetry: () => void }) {
     <div className="intro">
       <EntryView entry={entry} mode="intro" />
       <footer className="learn-actions">
-        <button className="btn btn-primary btn-xl" onClick={next}>
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 500, damping: 30 }}
+          className="btn btn-primary btn-xl"
+          onClick={next}
+        >
           记住了，继续 <ArrowRight size={20} />
-        </button>
+        </motion.button>
         <button type="button" className="intro-skip-btn" onClick={skipKnown}>
           已认识，跳过
         </button>
@@ -318,20 +330,24 @@ function Quiz({ step, session, onRetry }: { step: Step & { kind: QuizKind }; ses
         )}
         {step.kind === "listen" && (
           <div className="prompt-listen">
-            <button
+            <motion.button
+              whileTap={{ scale: 0.93 }}
+              transition={{ type: "spring", stiffness: 500, damping: 28 }}
               className="listen-orb"
               onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent)}
               aria-label="再听一遍"
             >
               <Volume2 size={40} strokeWidth={1.6} />
               <span />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 500, damping: 28 }}
               className="listen-slow-btn"
               onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent, 0.7)}
             >
               慢速再听
-            </button>
+            </motion.button>
           </div>
         )}
         {step.kind === "spell" && <SpellPrompt entry={entry} hints={hints} onSpeak={focusSpellInput} />}
@@ -354,12 +370,19 @@ function Quiz({ step, session, onRetry }: { step: Step & { kind: QuizKind }; ses
             const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
             return (
               <li key={o.id}>
-                <button className={`option ${cls}`} data-option={o.id} onClick={() => submit(o.id, isAnswer)} disabled={!!pending}>
+                <motion.button
+                  whileTap={!pending ? { scale: 0.97 } : undefined}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className={`option ${cls}`}
+                  data-option={o.id}
+                  onClick={() => submit(o.id, isAnswer)}
+                  disabled={!!pending}
+                >
                   <kbd>{i + 1}</kbd>
                   <span lang={step.kind === "meaning" ? "zh" : "en"}>{step.kind === "meaning" ? o.zh : o.word}</span>
                   {pending && isAnswer && <Check size={20} className="option-mark" />}
                   {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
-                </button>
+                </motion.button>
               </li>
             );
           })}
@@ -580,7 +603,19 @@ function SpellInput({
                 key={i}
                 className={`slot ${ch === " " ? "slot-space" : ""} ${typed !== undefined ? (pending ? "is-ok" : "is-filled") : ""} ${!pending && i === shownChars.length ? "is-caret" : ""}`}
               >
-                {typed ?? ""}
+                {typed !== undefined ? (
+                  <motion.span
+                    key={`${i}-${typed}`}
+                    className="slot-ch"
+                    initial={{ scale: 0.65, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 580, damping: 24 }}
+                  >
+                    {typed}
+                  </motion.span>
+                ) : (
+                  ""
+                )}
               </span>
             );
           })}
@@ -612,48 +647,86 @@ function SpellInput({
           <div className="spell-kbd" role="group" aria-label="英文软键盘">
             <div className="spell-kbd-row">
               {KBD_ROWS[0].map((ch) => (
-                <button key={ch} type="button" className="spell-kbd-key" onClick={() => appendChar(ch)}>
+                <motion.button
+                  key={ch}
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 28 }}
+                  className="spell-kbd-key"
+                  onClick={() => appendChar(ch)}
+                >
                   {ch}
-                </button>
+                </motion.button>
               ))}
             </div>
             <div className="spell-kbd-row is-row2">
               {KBD_ROWS[1].map((ch) => (
-                <button key={ch} type="button" className="spell-kbd-key" onClick={() => appendChar(ch)}>
+                <motion.button
+                  key={ch}
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 28 }}
+                  className="spell-kbd-key"
+                  onClick={() => appendChar(ch)}
+                >
                   {ch}
-                </button>
+                </motion.button>
               ))}
             </div>
             <div className="spell-kbd-row">
               {KBD_ROWS[2].map((ch) => (
-                <button key={ch} type="button" className="spell-kbd-key" onClick={() => appendChar(ch)}>
+                <motion.button
+                  key={ch}
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 28 }}
+                  className="spell-kbd-key"
+                  onClick={() => appendChar(ch)}
+                >
                   {ch}
-                </button>
+                </motion.button>
               ))}
-              <button type="button" className="spell-kbd-key is-back" aria-label="删除" onClick={backspace}>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                transition={{ type: "spring", stiffness: 600, damping: 28 }}
+                className="spell-kbd-key is-back"
+                aria-label="删除"
+                onClick={backspace}
+              >
                 <Delete size={20} strokeWidth={1.9} />
-              </button>
+              </motion.button>
             </div>
             <div className="spell-kbd-row is-actions">
-              <button
+              <motion.button
                 type="button"
+                whileTap={hints < target.length - 1 ? { scale: 0.95 } : undefined}
+                transition={{ type: "spring", stiffness: 550, damping: 28 }}
                 className="spell-kbd-key spell-kbd-act"
                 onClick={onHint}
                 disabled={hints >= target.length - 1}
               >
                 <Lightbulb size={16} /> 提示
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 550, damping: 28 }}
                 className="spell-kbd-key spell-kbd-space"
                 onClick={() => appendChar(hasHyphen ? "-" : " ")}
                 aria-label={hasHyphen ? "连字符" : "空格"}
               >
                 {hasHyphen ? "-" : "空格"}
-              </button>
-              <button type="submit" className="spell-kbd-key spell-kbd-submit" disabled={!value.trim()}>
+              </motion.button>
+              <motion.button
+                type="submit"
+                whileTap={value.trim() ? { scale: 0.95 } : undefined}
+                transition={{ type: "spring", stiffness: 550, damping: 28 }}
+                className="spell-kbd-key spell-kbd-submit"
+                disabled={!value.trim()}
+              >
                 确认
-              </button>
+              </motion.button>
             </div>
           </div>
         ) : (
@@ -680,7 +753,13 @@ function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRe
   const playWord = () => void play(atlas.audio(entry, accent), entry.w, accent);
   void refw;
   return (
-    <div className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status">
+    <motion.div
+      className={`feedback ${correct ? "is-right" : "is-wrong"}`}
+      role="status"
+      initial={{ y: 56, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+    >
       <div className="feedback-inner">
         <div
           className="feedback-text is-hotspot"
@@ -726,12 +805,35 @@ function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRe
             <Volume2 size={18} strokeWidth={1.9} />
           </span>
         </div>
-        <button ref={btn} className={`btn btn-xl ${correct ? "btn-sage" : "btn-terra"}`} onClick={onNext}>
+        <motion.button
+          ref={btn}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 500, damping: 30 }}
+          className={`btn btn-xl ${correct ? "btn-sage" : "btn-terra"}`}
+          onClick={onNext}
+        >
           继续 <ArrowRight size={20} />
-        </button>
+        </motion.button>
       </div>
-    </div>
+    </motion.div>
   );
+}
+
+function useCountUp(target: number, durationMs = 550) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - (1 - t) ** 3;
+      setVal(Math.round(target * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return val;
 }
 
 function Summary({ session }: { session: ActiveSession }) {
@@ -741,6 +843,7 @@ function Summary({ session }: { session: ActiveSession }) {
     if (store.get().settings.sfx) void cue("complete");
   }, []);
   const stats = sessionStats(session);
+  const shownAcc = useCountUp(stats.accuracy);
   const words = [...new Set(session.steps.map((s) => s.id))].map((id) => atlas.byId.get(id)!).filter(Boolean);
   const wrong = words.filter((w) => session.graded[w.id] === Rating.Again);
   const activeSec =
@@ -759,13 +862,20 @@ function Summary({ session }: { session: ActiveSession }) {
   return (
     <div className="learn summary">
       <div className="summary-card">
-        <p className="eyebrow">{session.topicName ? `专项完成 · ${session.topicName}` : "本轮完成"}</p>
-        <h1 className="display">
-          {stats.accuracy >= 90 ? "掌握很扎实" : stats.accuracy >= 60 ? "稳步推进中" : "错词已安排重练"}
-        </h1>
-        <div className="summary-stats">
-          <Ring value={stats.accuracy / 100} size={120} tone={stats.accuracy >= 60 ? "sage" : "terra"}>
-            <b>{stats.accuracy}%</b>
+        <div className="summary-head">
+          <p className="eyebrow">{session.topicName ? `专项完成 · ${session.topicName}` : "本轮完成"}</p>
+          <h1 className="display">
+            {stats.accuracy >= 90 ? "掌握很扎实" : stats.accuracy >= 60 ? "稳步推进中" : "错词已安排重练"}
+          </h1>
+        </div>
+        <motion.div
+          className="summary-stats"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Ring value={stats.accuracy / 100} size={96} stroke={8} tone={stats.accuracy >= 60 ? "sage" : "terra"}>
+            <b>{shownAcc}%</b>
             <small>首次正确</small>
           </Ring>
           <dl>
@@ -785,14 +895,21 @@ function Summary({ session }: { session: ActiveSession }) {
               </dd>
             </div>
           </dl>
-        </div>
+        </motion.div>
         <ul className="summary-words">
-          {words.map((w) => {
+          {words.map((w, i) => {
             const isWrong = session.graded[w.id] === Rating.Again;
             return (
-              <li key={w.id} className={isWrong ? "is-wrong" : ""}>
-                <button
+              <motion.li
+                key={w.id}
+                className={isWrong ? "is-wrong" : ""}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 + Math.min(i, 10) * 0.035, type: "spring", stiffness: 420, damping: 32 }}
+              >
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.98 }}
                   className="summary-word-btn"
                   aria-label={`播放 ${w.word} 发音`}
                   onClick={() => void play(atlas.audio(w, accent), w.word, accent)}
@@ -805,21 +922,33 @@ function Summary({ session }: { session: ActiveSession }) {
                   <em className={`summary-word-tag ${isWrong ? "is-wrong" : ""}`}>
                     {isWrong ? "需重练" : "已记住"}
                   </em>
-                </button>
-              </li>
+                </motion.button>
+              </motion.li>
             );
           })}
         </ul>
-        <p className="summary-note">FSRS 已排好下次复习，错词会更早出现。</p>
-        <div className="summary-actions">
-          {wrong.length > 0 && (
-            <button className="btn btn-ghost" onClick={again}>
-              <RotateCcw size={18} /> 再练 {wrong.length} 个错词
-            </button>
-          )}
-          <button className="btn btn-primary btn-xl" onClick={done}>
-            完成 <ArrowRight size={20} />
-          </button>
+        <div className="summary-footer">
+          <p className="summary-note">FSRS 已排好下次复习，错词会更早出现。</p>
+          <div className="summary-actions">
+            {wrong.length > 0 && (
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                className="btn btn-ghost"
+                onClick={again}
+              >
+                <RotateCcw size={18} /> 再练 {wrong.length} 个错词
+              </motion.button>
+            )}
+            <motion.button
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              className="btn btn-primary btn-xl"
+              onClick={done}
+            >
+              完成 <ArrowRight size={20} />
+            </motion.button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { RotateCcw, Search, X } from "lucide-react";
+import { motion } from "motion/react";
 import {
   useDeferredValue,
   useLayoutEffect,
@@ -163,7 +164,15 @@ export function AtlasPage({
                   onClick={() => setStatus(k)}
                   aria-pressed={status === k}
                 >
-                  <span>{label}</span>
+                  {status === k && (
+                    <motion.span
+                      layoutId="atlas-status-pill"
+                      className="seg-pill"
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 480, damping: 34 }}
+                    />
+                  )}
+                  <span className="seg-label">{label}</span>
                   {count !== null && count > 0 && (
                     <span className={`status-count ${k === "mistakes" ? "is-alert" : ""}`}>
                       {count}

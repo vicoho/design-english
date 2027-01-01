@@ -1,4 +1,5 @@
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Moon, Search, Sun, User } from "lucide-react";
+import { MotionConfig, motion } from "motion/react";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas } from "./atlas/data";
@@ -69,9 +70,11 @@ export default function App() {
       </div>
     );
   return (
-    <AtlasContext.Provider value={atlas}>
-      <Shell />
-    </AtlasContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <AtlasContext.Provider value={atlas}>
+        <Shell />
+      </AtlasContext.Provider>
+    </MotionConfig>
   );
 }
 
@@ -156,17 +159,28 @@ function Shell() {
 
       {!focus && (
         <nav className="tabbar" aria-label="主导航">
-          {NAV.map(({ page, label, icon: Icon }) => (
-            <a
-              key={page}
-              href={page === "today" ? "#/" : `#/${page}`}
-              className={route.page === page ? "is-on" : ""}
-              aria-current={route.page === page ? "page" : undefined}
-            >
-              <Icon size={22} strokeWidth={route.page === page ? 2.1 : 1.7} />
-              <span>{label}</span>
-            </a>
-          ))}
+          {NAV.map(({ page, label, icon: Icon }) => {
+            const active = route.page === page;
+            return (
+              <a
+                key={page}
+                href={page === "today" ? "#/" : `#/${page}`}
+                className={active ? "is-on" : ""}
+                aria-current={active ? "page" : undefined}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="tabbar-indicator"
+                    className="tabbar-pill"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                  />
+                )}
+                <Icon size={22} strokeWidth={active ? 2.1 : 1.7} />
+                <span>{label}</span>
+              </a>
+            );
+          })}
         </nav>
       )}
 
