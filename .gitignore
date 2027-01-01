@@ -1,0 +1,9 @@
+node_modules/
+dist/
+reference/
+data/voice/
+data/*.backup-*.json
+AGENTS.md
+*.zip
+.DS_Store
+Thumbs.db
