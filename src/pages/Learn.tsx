@@ -201,7 +201,7 @@ function Intro({ step, onRetry }: { step: Step; onRetry: () => void }) {
     <div className="intro">
       <EntryView entry={entry} mode="intro" />
       <footer className="learn-actions">
-        <button className="btn btn-primary btn-xl" onClick={next} autoFocus>
+        <button className="btn btn-primary btn-xl" onClick={next}>
           记住了，继续 <ArrowRight size={20} />
         </button>
         <button type="button" className="intro-skip-btn" onClick={skipKnown}>
@@ -476,6 +476,31 @@ function SpellInput({
     [target],
   );
   const prefix = target.slice(0, hints);
+  const autoTimerRef = useRef<number | null>(null);
+  const clearAutoSubmit = useCallback(() => {
+    if (autoTimerRef.current !== null) {
+      window.clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+  }, []);
+  const targetLen = useMemo(() => Array.from(target).length, [target]);
+  const scheduleAutoSubmit = useCallback(
+    (nextVal: string) => {
+      clearAutoSubmit();
+      if (pending) return;
+      if (Array.from(nextVal).length === targetLen && nextVal.trim()) {
+        autoTimerRef.current = window.setTimeout(() => {
+          autoTimerRef.current = null;
+          onSubmit(nextVal);
+        }, 180);
+      }
+    },
+    [clearAutoSubmit, pending, targetLen, onSubmit],
+  );
+  useEffect(() => () => clearAutoSubmit(), [clearAutoSubmit]);
+  useEffect(() => {
+    if (pending) clearAutoSubmit();
+  }, [pending, clearAutoSubmit]);
   useEffect(() => {
     if (hints && !normalize(value).startsWith(normalize(prefix))) setValue(prefix);
     if (!softKeyboard) input.current?.focus();
@@ -484,14 +509,19 @@ function SpellInput({
   const appendChar = useCallback(
     (ch: string) => {
       if (pending) return;
-      setValue((v) => clampSpellInput(v + ch, maxTarget));
+      setValue((v) => {
+        const nextVal = clampSpellInput(v + ch, maxTarget);
+        if (nextVal !== v) scheduleAutoSubmit(nextVal);
+        return nextVal;
+      });
     },
-    [pending, maxTarget],
+    [pending, maxTarget, scheduleAutoSubmit],
   );
   const backspace = useCallback(() => {
     if (pending) return;
+    clearAutoSubmit();
     setValue((v) => Array.from(v).slice(0, -1).join(""));
-  }, [pending]);
+  }, [pending, clearAutoSubmit]);
 
   useEffect(() => {
     if (!softKeyboard || pending) return;
@@ -503,6 +533,7 @@ function SpellInput({
       } else if (e.key === "Enter") {
         if (value.trim()) {
           e.preventDefault();
+          clearAutoSubmit();
           onSubmit(value);
         }
       } else if (e.key.length === 1 && /[a-zA-Z -]/.test(e.key)) {
@@ -512,12 +543,13 @@ function SpellInput({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [softKeyboard, pending, backspace, appendChar, value, onSubmit]);
+  }, [softKeyboard, pending, backspace, clearAutoSubmit, appendChar, value, onSubmit]);
 
   const shown = pending ? pending.value : value;
   const shownChars = Array.from(shown);
   const targetChars = Array.from(target);
   const slotCount = pending?.correct ? Math.max(1, shownChars.length) : Math.max(targetChars.length, shownChars.length);
+  const slotLenClass = slotCount <= 7 ? "short" : slotCount <= 10 ? "medium" : "long";
   const hasHyphen = target.includes("-");
 
   return (
@@ -525,6 +557,7 @@ function SpellInput({
       className={`spell ${softKeyboard ? "is-soft-kbd" : ""}`}
       onSubmit={(e) => {
         e.preventDefault();
+        clearAutoSubmit();
         if (!pending && value.trim()) onSubmit(value);
       }}
     >
@@ -533,6 +566,7 @@ function SpellInput({
       ) : (
         <div
           className="slots"
+          data-len={slotLenClass}
           aria-hidden="true"
           onClick={() => {
             if (!softKeyboard) input.current?.focus();
@@ -557,7 +591,12 @@ function SpellInput({
           ref={input}
           className="spell-input"
           value={shown}
-          onChange={(e) => !pending && setValue(clampSpellInput(e.target.value, maxTarget))}
+          onChange={(e) => {
+            if (pending) return;
+            const nextVal = clampSpellInput(e.target.value, maxTarget);
+            setValue(nextVal);
+            scheduleAutoSubmit(nextVal);
+          }}
           autoFocus
           autoCapitalize="off"
           autoCorrect="off"
@@ -778,7 +817,7 @@ function Summary({ session }: { session: ActiveSession }) {
               <RotateCcw size={18} /> 再练 {wrong.length} 个错词
             </button>
           )}
-          <button className="btn btn-primary btn-xl" onClick={done} ref={(b) => b?.focus({ preventScroll: true })}>
+          <button className="btn btn-primary btn-xl" onClick={done}>
             完成 <ArrowRight size={20} />
           </button>
         </div>

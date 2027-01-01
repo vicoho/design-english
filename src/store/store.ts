@@ -66,7 +66,7 @@ export interface Settings {
 }
 
 export const defaultSettings: Settings = {
-  accent: "us",
+  accent: "uk",
   autoplay: true,
   showIpa: true,
   dailyNew: 5,

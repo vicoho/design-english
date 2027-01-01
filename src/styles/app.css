@@ -118,6 +118,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--top) + 12px);
+  overscroll-behavior-y: none;
 }
 html.is-locked {
   overflow: hidden;
@@ -5245,7 +5246,7 @@ a:hover .mark-needle,
   padding: 6px var(--gutter) 24px;
 }
 .learn .intro .learn-actions {
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 .learn .intro .learn-actions .btn {
   width: 100%;
@@ -5259,14 +5260,16 @@ a:hover .mark-needle,
   width: min(100%, var(--shell)) !important;
   max-width: var(--shell) !important;
   margin: 0 !important;
-  padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px) !important;
+  padding: 0 !important;
 }
 .feedback-inner {
   grid-template-columns: minmax(0, 1fr) !important;
   border-radius: 24px 24px 0 0 !important;
   margin-bottom: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
   border-bottom: 0 !important;
-  padding: 18px !important;
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
 }
 .feedback .btn {
   grid-column: 1 / -1 !important;
@@ -5515,4 +5518,59 @@ a:hover .mark-needle,
 }
 .footer {
   padding: 20px var(--gutter) 12px;
+}
+
+/* ---------- Viewport lock, generous spell slots & compact summary ---------- */
+
+body {
+  overscroll-behavior-y: none;
+}
+.learn:not(.summary) {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+.learn:not(.summary) .learn-stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.summary {
+  padding: 16px var(--gutter) 28px;
+}
+.summary-stats {
+  margin: 16px auto 18px;
+}
+.summary-note {
+  margin-top: 16px;
+}
+.summary-actions {
+  margin-top: 16px;
+}
+
+.slots {
+  gap: 8px;
+}
+.slots .slot,
+.slots[data-len="short"] .slot {
+  width: 44px;
+  height: 56px;
+  font-size: 26px;
+  border-radius: 12px;
+}
+.slots[data-len="medium"] .slot {
+  width: 34px;
+  height: 48px;
+  font-size: 22px;
+  border-radius: 10px;
+}
+.slots[data-len="long"] {
+  gap: 4px;
+}
+.slots[data-len="long"] .slot {
+  width: 26px;
+  height: 42px;
+  font-size: 18px;
+  border-radius: 8px;
 }
